@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "fairsift",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    },
+    "redis": true,
+    "media": true,
+    "http": {
+      "enable": true,
+      "domains": [
+        "generativelanguage.googleapis.com"
+      ]
+    }
+  },
+  "triggers": {
+    "onCommentSubmit": "/internal/triggers/on-comment-submit",
+    "onCommentDelete": "/internal/triggers/on-comment-delete",
+    "onPostDelete": "/internal/triggers/on-post-delete",
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Review Authenticity Score",
+        "description": "Run the full authenticity pipeline on this comment.",
+        "forUserType": "moderator",
+        "location": [
+          "comment"
+        ],
+        "endpoint": "/internal/menu/review-comment"
+      },
+      {
+        "label": "Open Triage Queue",
+        "description": "Open the FairSift mod dashboard.",
+        "forUserType": "moderator",
+        "location": [
+          "subreddit"
+        ],
+        "endpoint": "/internal/menu/open-triage"
+      }
+    ]
+  },
+  "forms": {
+    "reviewForm": "/internal/form/review-submit"
+  },
+  "settings": {
+    "global": {
+      "geminiApiKey": {
+        "type": "string",
+        "label": "Google Gemini API Key",
+        "helpText": "API key from aistudio.google.com. Powers Tier 3 semantic review.",
+        "isSecret": true
+      }
+    },
+    "subreddit": {
+      "tier1Threshold": {
+        "type": "number",
+        "label": "Tier 1 threshold (0-100)",
+        "helpText": "Minimum Tier 1 heuristic score to escalate to Tier 2. Lower = more comments get full evaluation.",
+        "defaultValue": 10,
+        "validationEndpoint": "/internal/settings/validate-threshold"
+      },
+      "escalationThreshold": {
+        "type": "number",
+        "label": "Final escalation threshold (0-100)",
+        "helpText": "Composite RiskScore at or above this lands in the triage queue. Lower = more items surface for mod review.",
+        "defaultValue": 35,
+        "validationEndpoint": "/internal/settings/validate-threshold"
+      },
+      "enableGeminiTier": {
+        "type": "boolean",
+        "label": "Enable Tier 3 (Gemini semantic review)",
+        "helpText": "Disable to run only the local + Reddit-API tiers (no external fetch).",
+        "defaultValue": true
+      },
+      "autoFilterAboveScore": {
+        "type": "number",
+        "label": "Auto-filter threshold (0 = disabled)",
+        "helpText": "Composite scores at or above this are automatically filtered to the Mod Queue (still requires a mod to approve or remove). 0 disables auto-filter.",
+        "defaultValue": 0,
+        "validationEndpoint": "/internal/settings/validate-threshold"
+      },
+      "customBoilerplatePatterns": {
+        "type": "paragraph",
+        "label": "Custom boilerplate phrases (one per line)",
+        "helpText": "Subreddit-specific phrases to flag in Tier 1. Case-insensitive substring match.",
+        "defaultValue": ""
+      }
+    }
+  },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "fairsift_dev"
+  }
+}

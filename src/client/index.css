@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+  }
+  body {
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  .risk-pill {
+    @apply inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums;
+  }
+  .risk-pill-low {
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300;
+  }
+  .risk-pill-medium {
+    @apply bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300;
+  }
+  .risk-pill-high {
+    @apply bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300;
+  }
+  .tier-bar-track {
+    @apply h-1.5 w-full rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden;
+  }
+  .flag-chip {
+    @apply inline-block rounded-full bg-zinc-200 dark:bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-700 dark:text-zinc-300 mr-1 mb-1 lowercase;
+  }
+}
