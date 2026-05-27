@@ -2,7 +2,7 @@
 
 **Last updated:** May 25, 2026
 
-By installing or using the FairSift app ("the app"), you agree to these Terms of Service, Reddit's [User Agreement](https://www.redditinc.com/policies/user-agreement), Reddit's [Developer Terms](https://www.redditinc.com/policies/developer-terms), and the app's [Privacy Policy](https://gist.github.com/YOUR_GIST_PRIVACY_URL_HERE).
+By installing or using the FairSift app ("the app"), you agree to these Terms of Service, Reddit's [User Agreement](https://www.redditinc.com/policies/user-agreement), Reddit's [Developer Terms](https://www.redditinc.com/policies/developer-terms), and the app's [Privacy Policy](https://github.com/coldboxer007/fairsift/blob/main/PRIVACY.md).
 
 ---
 
